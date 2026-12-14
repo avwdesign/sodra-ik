@@ -1,0 +1,208 @@
+/* =========================================================
+   Södra IK – stilmall
+   Idé: ett matchprogram på papper. Rött, vitt och svart,
+   smala sportrubriker, linjer i stället för kort och rutor.
+   Färger och typsnitt ligger i :root längst upp.
+   ========================================================= */
+
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); }
+
+:root {
+  --red: #b81f2a;        /* klubbrött, vit text på rött = 6,3:1 */
+  --red-dark: #8f1620;
+  --ink: #17181a;
+  --paper: #f6f3ec;      /* papperston, inte kritvitt */
+  --line: #d8d1c3;
+  --muted: #5b5852;
+  --white: #fff;
+  --head: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --wrap: 1140px;
+  --pad: clamp(1.1rem, 4vw, 2rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; }
+body { font: 400 1.0625rem/1.6 var(--body); color: var(--ink); background: var(--paper); }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: .01em; }
+h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
+h3 { font-size: 1.35rem; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--white); padding: .6rem 1rem; z-index: 100; }
+.skip:focus { left: 0; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.on-red :focus-visible, .foot :focus-visible { outline-color: var(--white); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Demoremsa */
+.demo-bar { background: var(--ink); color: #d9d6cf; font-size: .82rem; text-align: center; padding: .45rem var(--pad); }
+.demo-bar a { color: var(--white); font-weight: 600; white-space: nowrap; }
+
+/* Knappar: raka hörn, som biljetter */
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.4rem; background: var(--ink); color: var(--white); border: 2px solid var(--ink); font: 600 1.05rem var(--body); text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: var(--red); border-color: var(--red); }
+.btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
+.btn.ghost:hover { background: var(--white); color: var(--red); border-color: var(--white); }
+.btn.white { background: var(--white); color: var(--red); border-color: var(--white); }
+.btn.white:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+/* ---------- Sidhuvud ---------- */
+header.site { position: sticky; top: 0; z-index: 30; background: var(--paper); border-top: 5px solid var(--red); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; gap: 2rem; min-height: 68px; }
+.logo { display: flex; align-items: center; gap: .65rem; text-decoration: none; font: 700 1.6rem/1 var(--head); text-transform: uppercase; }
+.logo img { width: 34px; height: 40px; }
+#menu { display: flex; gap: 1.6rem; list-style: none; margin-left: auto; }
+#menu a { text-decoration: none; font-weight: 600; font-size: .98rem; padding: .3rem 0; border-bottom: 2px solid transparent; }
+#menu a:hover { border-bottom-color: var(--red); }
+.lang { font: 600 .9rem var(--body); text-decoration: none; border: 1px solid var(--line); padding: .25rem .55rem; }
+.lang:hover { border-color: var(--ink); }
+.tg { display: none; margin-left: auto; background: none; border: 2px solid var(--ink); font: 600 .95rem var(--body); padding: .4rem .9rem; cursor: pointer; }
+
+@media (max-width: 899px) {
+  .nav { gap: .8rem; }
+  .tg { display: block; }
+  .nav .btn { display: none; }
+  #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: .5rem var(--pad) 1rem; }
+  #menu.open { display: flex; }
+  #menu a { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+}
+
+/* ---------- Hero: rött fält med planens linjer ---------- */
+.hero { background: var(--red); color: var(--white); position: relative; overflow: hidden; }
+.hero::before { /* planens mittcirkel och mittlinje, ritade med CSS */
+  content: ""; position: absolute; top: 50%; right: -120px; width: 520px; height: 520px; border: 3px solid rgba(255,255,255,.14); border-radius: 50%; transform: translateY(-50%);
+}
+.hero::after { content: ""; position: absolute; top: 0; bottom: 0; right: 138px; border-left: 3px solid rgba(255,255,255,.14); }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: end; padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+.kicker { font: 600 1.05rem var(--head); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(3rem, 9vw, 6.4rem); line-height: 1; }
+.hero .sub { font-size: 1.2rem; max-width: 33rem; margin: 1.4rem 0 2rem; color: #fbe9ea; }
+.cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+/* Matchbiljetten */
+.ticket { background: var(--paper); color: var(--ink); position: relative; }
+.ticket::before, .ticket::after { /* hålen i perforeringen */
+  content: ""; position: absolute; top: 62%; width: 22px; height: 22px; border-radius: 50%; background: var(--red); transform: translateY(-50%);
+}
+.ticket::before { left: -11px; }
+.ticket::after { right: -11px; }
+.ticket .top { padding: 1.4rem 1.6rem 1.2rem; }
+.ticket .label { font: 600 .95rem var(--head); text-transform: uppercase; letter-spacing: .08em; color: var(--red); }
+.teams { display: flex; align-items: center; gap: .8rem; font: 700 clamp(1.6rem, 3vw, 2.1rem)/1 var(--head); text-transform: uppercase; margin: .6rem 0 .4rem; flex-wrap: wrap; }
+.teams span { color: var(--muted); font-size: 1.1rem; }
+.ticket .when { font-weight: 600; }
+.ticket .bottom { border-top: 2px dashed var(--line); padding: 1rem 1.6rem 1.3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .95rem; color: var(--muted); }
+.ticket .bottom a { font-weight: 600; color: var(--ink); }
+
+/* Snabbval direkt under hero: vad klubben erbjuder */
+.doors { background: var(--ink); color: var(--white); }
+.doors ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }
+.doors li + li { border-left: 1px solid #3a3b3e; }
+.doors a { display: block; padding: 1.4rem 1.6rem; text-decoration: none; }
+.doors a:hover { background: #222326; }
+.doors b { display: block; font: 700 1.5rem/1.1 var(--head); text-transform: uppercase; }
+.doors span { color: #b9b6ae; font-size: .95rem; }
+.doors b::after { content: " →"; color: var(--red); }
+
+/* ---------- Sektioner ---------- */
+section.block { padding: clamp(3.5rem, 8vw, 5.5rem) 0; border-bottom: 1px solid var(--line); }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.head p { color: var(--muted); max-width: 30rem; }
+.num { font: 700 1rem var(--head); color: var(--red); display: block; margin-bottom: .4rem; letter-spacing: .08em; }
+
+/* Lagtabell */
+.teams-list { width: 100%; border-collapse: collapse; }
+.teams-list th { text-align: left; font: 600 .9rem var(--head); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 0 1rem .7rem 0; border-bottom: 2px solid var(--ink); }
+.teams-list td { padding: 1.05rem 1rem 1.05rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.teams-list td:first-child { font: 700 1.35rem/1.15 var(--head); text-transform: uppercase; }
+.teams-list td:last-child { text-align: right; padding-right: 0; }
+.teams-list .tag { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--red); border: 1px solid currentColor; padding: 0 .4rem; margin-left: .4rem; vertical-align: middle; font-family: var(--body); text-transform: none; }
+.teams-list a { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) {
+  .teams-list thead { display: none; }
+  .teams-list tr { display: grid; grid-template-columns: 1fr auto; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .teams-list td { border: 0; padding: .1rem 0; }
+  .teams-list td:first-child { grid-column: 1 / -1; }
+  .teams-list td:nth-child(2), .teams-list td:nth-child(3) { color: var(--muted); font-size: .95rem; grid-column: 1; }
+  .teams-list td:last-child { grid-column: 2; grid-row: 2 / 4; align-self: center; }
+}
+
+/* Spelschema */
+.tabs { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 1.2rem; border: 2px solid var(--ink); width: fit-content; }
+.tabs button { background: none; border: 0; border-right: 2px solid var(--ink); padding: .5rem 1rem; font: 600 .95rem var(--body); cursor: pointer; }
+.tabs button:last-child { border-right: 0; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.fixtures { width: 100%; border-collapse: collapse; background: var(--white); }
+.fixtures th, .fixtures td { text-align: left; padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.fixtures th { font: 600 .85rem var(--head); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.fixtures td:first-child { white-space: nowrap; font-weight: 600; }
+.fixtures .home { color: var(--red); font-weight: 600; }
+.tw { overflow-x: auto; border: 1px solid var(--line); }
+.note { font-size: .9rem; color: var(--muted); margin-top: .8rem; }
+
+/* Medlemskap: prislista med prickade linjer */
+.member { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+.prices { list-style: none; }
+.prices li { display: flex; align-items: baseline; gap: .6rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.prices li::after { content: ""; order: 2; flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+.prices span { order: 1; font-weight: 600; }
+.prices small { color: var(--muted); font-weight: 400; margin-left: .3rem; }
+.prices b { order: 3; font: 700 1.5rem var(--head); }
+.member aside { border-left: 5px solid var(--red); padding-left: 1.5rem; }
+.member aside p + p { margin-top: .9rem; }
+.member aside h3 { margin-bottom: .7rem; }
+
+/* Sponsorer: ordmärken på rad */
+.sponsors { display: flex; flex-wrap: wrap; border-top: 2px solid var(--ink); }
+.sponsors li { list-style: none; flex: 1 1 200px; padding: 1.6rem 1rem; text-align: center; border-bottom: 1px solid var(--line); color: #6d6a64; font: 700 1.3rem var(--head); text-transform: uppercase; letter-spacing: .04em; }
+.sponsors li:nth-child(2) { font-family: Georgia, serif; text-transform: none; font-style: italic; letter-spacing: 0; }
+.sponsors li:nth-child(4) { font-family: var(--body); text-transform: lowercase; letter-spacing: -.02em; }
+
+/* Bli medlem: formulär */
+.join { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 6vw, 5rem); }
+.join .facts { list-style: none; margin-top: 1.6rem; }
+.join .facts li { padding: .8rem 0; border-top: 1px solid var(--line); }
+.join .facts strong { display: block; font: 600 .85rem var(--head); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+form.box { background: var(--white); border: 1px solid var(--line); border-top: 5px solid var(--ink); padding: clamp(1.3rem, 4vw, 2rem); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.f { margin-bottom: 1rem; }
+.f label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
+.f input, .f select { width: 100%; padding: .7rem .8rem; font: inherit; border: 1px solid #a9a397; background: var(--white); border-radius: 0; }
+.f input:focus, .f select:focus { border-color: var(--ink); }
+.f [aria-invalid="true"] { border-color: var(--red); }
+.err { display: block; color: var(--red); font-size: .88rem; min-height: 1.2em; }
+.inl { display: flex !important; gap: .6rem; align-items: flex-start; font-weight: 400 !important; }
+.inl input { width: auto; margin-top: .35rem; }
+.hp { position: absolute; left: -9999px; }
+.st { margin-top: 1rem; font-weight: 600; }
+.st.good { color: #1d6b37; }
+.st.bad { color: var(--red); }
+
+/* ---------- Sidfot ---------- */
+.foot { background: var(--ink); color: #c9c6be; padding: 3.5rem 0 2rem; font-size: .95rem; }
+.foot .cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; }
+.foot .logo { color: var(--white); margin-bottom: .8rem; }
+.foot h3 { color: var(--white); font-size: 1.1rem; margin-bottom: .6rem; }
+.foot p + p { margin-top: .3rem; }
+.foot .legal { border-top: 1px solid #3a3b3e; margin-top: 2.5rem; padding-top: 1.2rem; font-size: .85rem; }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 899px) {
+  .hero .wrap, .member, .join { grid-template-columns: 1fr; }
+  .hero::before { width: 360px; height: 360px; right: -200px; top: 18%; }
+  .hero::after { display: none; }
+  .doors ul { grid-template-columns: 1fr; }
+  .doors li + li { border-left: 0; border-top: 1px solid #3a3b3e; }
+  .foot .cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .two { grid-template-columns: 1fr; }
+  .logo { font-size: 1.35rem; }
+  .fixtures th, .fixtures td { padding: .65rem .7rem; font-size: .93rem; }
+}
+.skip-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
