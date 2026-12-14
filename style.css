@@ -52,7 +52,7 @@ h3 { font-size: 1.35rem; }
 .btn.white:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 
 /* ---------- Sidhuvud ---------- */
-header.site { position: sticky; top: 0; z-index: 30; background: var(--paper); border-top: 5px solid var(--red); border-bottom: 1px solid var(--line); }
+header.site { position: relative; z-index: 30; background: var(--ink); color: var(--white); border-top: 5px solid var(--red); border-bottom: 1px solid #2c2d31; } /* scrollar bort med sidan */
 .nav { display: flex; align-items: center; gap: 2rem; min-height: 68px; }
 .logo { display: flex; align-items: center; gap: .65rem; text-decoration: none; font: 700 1.6rem/1 var(--head); text-transform: uppercase; }
 .logo img { width: 34px; height: 40px; }
@@ -72,13 +72,20 @@ header.site { position: sticky; top: 0; z-index: 30; background: var(--paper); b
   #menu a { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line); }
 }
 
-/* ---------- Hero: rött fält med planens linjer ---------- */
-.hero { background: var(--red); color: var(--white); position: relative; overflow: hidden; }
-.hero::before { /* planens mittcirkel och mittlinje, ritade med CSS */
-  content: ""; position: absolute; top: 50%; right: -120px; width: 520px; height: 520px; border: 3px solid rgba(255,255,255,.14); border-radius: 50%; transform: translateY(-50%);
+/* ---------- Hero: matchkväll på Södra IP (bild: images/arena.svg) ---------- */
+.hero { background: var(--ink); color: var(--white); position: relative; overflow: hidden; isolation: isolate; }
+.hero .arena { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; z-index: -2; animation: zoom 30s ease-in-out infinite alternate; }
+@keyframes zoom { from { transform: scale(1.02); } to { transform: scale(1.09); } }
+.hero::before { /* mörk ton till vänster så att texten syns */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(14,14,16,.92) 0%, rgba(14,14,16,.72) 38%, rgba(14,14,16,.15) 70%, rgba(14,14,16,0) 100%), linear-gradient(0deg, rgba(14,14,16,.7), transparent 35%);
 }
-.hero::after { content: ""; position: absolute; top: 0; bottom: 0; right: 138px; border-left: 3px solid rgba(255,255,255,.14); }
-.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: end; padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--red) 0 60px, var(--white) 60px 120px); }
+.hero .kicker { color: #ff8a8f; }
+.hero h1 em { font-style: normal; color: var(--red); -webkit-text-stroke: 0; }
+.hero .btn.white { background: var(--red); color: var(--white); border-color: var(--red); }
+.hero .btn.white:hover { background: var(--white); color: var(--red); border-color: var(--white); }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: end; padding-top: clamp(4rem, 9vw, 7.5rem); padding-bottom: clamp(3rem, 6vw, 5rem); min-height: min(78vh, 720px); }
 .kicker { font: 600 1.05rem var(--head); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1rem; }
 .hero h1 { font-size: clamp(3rem, 9vw, 6.4rem); line-height: 1; }
 .hero .sub { font-size: 1.2rem; max-width: 33rem; margin: 1.4rem 0 2rem; color: #fbe9ea; }
@@ -87,7 +94,7 @@ header.site { position: sticky; top: 0; z-index: 30; background: var(--paper); b
 /* Matchbiljetten */
 .ticket { background: var(--paper); color: var(--ink); position: relative; }
 .ticket::before, .ticket::after { /* hålen i perforeringen */
-  content: ""; position: absolute; top: 62%; width: 22px; height: 22px; border-radius: 50%; background: var(--red); transform: translateY(-50%);
+  content: ""; position: absolute; top: 62%; width: 22px; height: 22px; border-radius: 50%; background: #2a2224; transform: translateY(-50%);
 }
 .ticket::before { left: -11px; }
 .ticket::after { right: -11px; }
@@ -194,8 +201,8 @@ form.box { background: var(--white); border: 1px solid var(--line); border-top: 
 /* ---------- Mobil ---------- */
 @media (max-width: 899px) {
   .hero .wrap, .member, .join { grid-template-columns: 1fr; }
-  .hero::before { width: 360px; height: 360px; right: -200px; top: 18%; }
-  .hero::after { display: none; }
+  .hero::before { background: linear-gradient(0deg, rgba(14,14,16,.95) 35%, rgba(14,14,16,.55) 75%, rgba(14,14,16,.35)); }
+  .hero .wrap { min-height: 0; }
   .doors ul { grid-template-columns: 1fr; }
   .doors li + li { border-left: 0; border-top: 1px solid #3a3b3e; }
   .foot .cols { grid-template-columns: 1fr; }
@@ -206,3 +213,41 @@ form.box { background: var(--white); border: 1px solid var(--line); border-top: 
   .fixtures th, .fixtures td { padding: .65rem .7rem; font-size: .93rem; }
 }
 .skip-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Sidhuvud på mörkt ---------- */
+header.site .logo { color: var(--white); }
+#menu a:hover { border-bottom-color: var(--red); color: var(--white); }
+header.site .lang { border-color: #4a4b50; }
+header.site .lang:hover { border-color: var(--white); }
+header.site .btn { background: var(--red); border-color: var(--red); }
+header.site .btn:hover { background: var(--white); color: var(--red); border-color: var(--white); }
+header.site .tg { color: var(--white); border-color: var(--white); }
+@media (max-width: 899px) { #menu { background: var(--ink); border-bottom-color: #2c2d31; } #menu a { border-bottom-color: #2c2d31; } }
+
+/* ---------- Nedräkning till avspark ---------- */
+.count { display: flex; align-items: baseline; gap: .3rem .45rem; flex-wrap: wrap; margin-top: .8rem; font-size: .9rem; color: var(--muted); }
+.count span { width: 100%; font: 600 .85rem var(--head); text-transform: uppercase; letter-spacing: .08em; }
+.count b { font: 700 2rem/1 var(--head); color: var(--ink); min-width: 1.6ch; font-variant-numeric: tabular-nums; }
+.count small { margin-right: .6rem; }
+
+/* ---------- Lugna effekter ---------- */
+.doors a { position: relative; transition: background .3s; }
+.doors a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); transform: scaleY(0); transform-origin: bottom; transition: transform .4s ease; }
+.doors a:hover::before { transform: scaleY(1); }
+.doors b::after { display: inline-block; transition: transform .4s ease; }
+.doors a:hover b::after { transform: translateX(6px); }
+.teams-list tbody tr { transition: background .3s; }
+.teams-list tbody tr:hover { background: var(--white); }
+.teams-list tbody tr:hover td:first-child { box-shadow: inset 4px 0 0 var(--red); padding-left: .8rem; }
+.teams-list td:first-child { transition: padding .3s, box-shadow .3s; }
+.num { font-size: 3.2rem; line-height: .9; color: transparent; -webkit-text-stroke: 1.5px var(--red); }
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.rv.in { opacity: 1; transform: none; }
+
+/* Sponsorer som LED-skylt vid planen: rullar långsamt */
+.led { overflow: hidden; background: var(--ink); border-top: 3px solid var(--red); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.led .sponsors { flex-wrap: nowrap; width: max-content; border-top: 0; animation: led 45s linear infinite; }
+.led .sponsors li { flex: 0 0 auto; color: #f1ede4; border-bottom: 0; border-right: 1px solid #333; padding: 1.5rem 3.2rem; }
+.led:hover .sponsors { animation-play-state: paused; }
+@keyframes led { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hero .arena, .led .sponsors { animation: none; flex-wrap: wrap; width: auto; } .rv { opacity: 1; transform: none; } }

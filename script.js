@@ -98,3 +98,33 @@ if (when) {
   when.textContent = next.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }) + ', 15:00 · ' + inTxt;
 }
 $$('.y').forEach(e => e.textContent = new Date().getFullYear());
+
+/* 5. Nedräkning till avspark i biljetten (uppdateras varje halvminut) */
+const count = $('#count');
+if (count && next) {
+  const ko = new Date(next); ko.setHours(15, 0, 0, 0);
+  const tick = () => {
+    const ms = Math.max(0, ko - new Date());
+    count.querySelector('[data-u="d"]').textContent = Math.floor(ms / 864e5);
+    count.querySelector('[data-u="h"]').textContent = Math.floor(ms / 36e5) % 24;
+    count.querySelector('[data-u="m"]').textContent = String(Math.floor(ms / 6e4) % 60).padStart(2, '0');
+  };
+  tick(); setInterval(tick, 30000);
+}
+
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 6. Sponsorerna rullar som en LED-skylt vid planen (kopian är dold för skärmläsare) */
+const sp = $('.sponsors');
+if (sp && !calm) {
+  const box = document.createElement('div'); box.className = 'led';
+  sp.parentNode.insertBefore(box, sp); box.appendChild(sp);
+  [...sp.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); sp.appendChild(c); });
+}
+
+/* 7. Innehållet tonar in mjukt när man scrollar dit */
+if ('IntersectionObserver' in window && !calm) {
+  const els = $$('section.block .head, .teams-list, .tw, .member > *, .join > *');
+  const io = new IntersectionObserver((en) => en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(el => { el.classList.add('rv'); io.observe(el); });
+}
