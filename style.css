@@ -276,3 +276,12 @@ section.block { padding: clamp(2.4rem, 6vw, 4.5rem) 0; }
   .teams-list td:nth-child(3)::before { content: "· "; }
   .teams-list td:last-child { grid-column: 3; grid-row: 2; }
 }
+
+/* ---------- Snabb info: Ny i klubben? (2026-12-17) ---------- */
+.newbie { background: var(--white); }
+.newbie h2 { margin-bottom: 1.2rem; }
+.qa { border-top: 3px solid var(--ink); }
+.qa div { display: grid; gap: .2rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.qa dt { font: 700 1.35rem/1.15 var(--head); text-transform: uppercase; color: var(--red); }
+.qa dd { margin: 0; }
+@media (min-width: 760px) { .qa div { grid-template-columns: 18rem 1fr; align-items: baseline; } }
