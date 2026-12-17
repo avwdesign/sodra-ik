@@ -23,8 +23,8 @@
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <meta name="theme-color" content="#b81f2a">
   <link rel="preload" href="../fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css">
-  <script src="../script.js" defer></script>
+  <link rel="stylesheet" href="../style.css?v=2">
+  <script src="../script.js?v=2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +40,7 @@
   </script>
 </head>
 <body>
-<p class="demo-bar">Demosida: Södra IK är en påhittad förening. Namn, avgifter och matcher är exempel. <a href="https://avwdesign.github.io/sv/">Gjord av AvW Design</a></p>
+<p class="demo-bar">Demo: påhittad förening med exempeluppgifter. <a href="https://avwdesign.github.io/sv/">Gjord av AvW Design</a></p>
 <a class="skip" href="#main">Hoppa till innehållet</a>
 
 <header class="site">
@@ -63,9 +63,8 @@
     <img class="arena" src="../images/arena.svg" width="1600" height="900" alt="Södra IP en matchkväll: strålkastare, full läktare och spelare i rött och vitt" fetchpriority="high">
     <div class="wrap">
       <div>
-        <p class="kicker">Fotbollsförening · Södra · Sedan 1946</p>
         <h1>Fotboll för alla i <em>Södra.</em></h1>
-        <p class="sub">Lag från 5 år till 50+, för tjejer och killar, damer och herrar. Kom på en träning, prova gratis och stanna om du trivs.</p>
+        <p class="sub">Lag för barn från 5 år, ungdomar och vuxna. Medlemskap från 400 kr per år. Prova en träning gratis först.</p>
         <div class="cta">
           <a class="btn white" href="#lag">Hitta ditt lag</a>
           <a class="btn ghost" href="#spelschema">Se spelschemat</a>
@@ -86,29 +85,21 @@
     </div>
   </section>
 
-  <nav class="doors" aria-label="Snabbval">
-    <ul class="wrap">
-      <li><a href="#lag"><b>Fotbollsskola</b><span>5–7 år · lördagar · första månaden gratis</span></a></li>
-      <li><a href="#lag"><b>Barn &amp; ungdom</b><span>8–19 år · tjejer och killar</span></a></li>
-      <li><a href="#lag"><b>Dam, herr &amp; 35+</b><span>Seriespel och motionsfotboll</span></a></li>
-    </ul>
-  </nav>
-
   <section class="block" id="lag">
     <div class="wrap">
       <div class="head">
-        <div><span class="num">01</span><h2>Hitta ditt lag</h2></div>
+        <h2>Hitta ditt lag</h2>
         <p>Alla träningar är på Södra IP. Nya spelare kan börja när som helst under året: kom förbi eller hör av dig först.</p>
       </div>
       <table class="teams-list">
         <thead><tr><th scope="col">Lag</th><th scope="col">Ålder</th><th scope="col">Träning</th><th scope="col"><span class="skip-txt">Anmälan</span></th></tr></thead>
         <tbody>
-          <tr><td>Fotbollsskola <span class="tag">Prova gratis</span></td><td>5–7 år</td><td>Lör 10:00–11:00</td><td><a href="#bli-medlem">Anmäl</a></td></tr>
-          <tr><td>Flickor &amp; pojkar</td><td>8–12 år</td><td>Tis &amp; tor 17:30</td><td><a href="#bli-medlem">Anmäl</a></td></tr>
-          <tr><td>Ungdomslag</td><td>13–19 år</td><td>Mån, ons &amp; tor 18:00</td><td><a href="#bli-medlem">Anmäl</a></td></tr>
-          <tr><td>Damlaget</td><td>16+</td><td>Mån &amp; ons 19:00</td><td><a href="#bli-medlem">Anmäl</a></td></tr>
-          <tr><td>Herr A</td><td>16+</td><td>Tis &amp; tor 19:00</td><td><a href="#bli-medlem">Anmäl</a></td></tr>
-          <tr><td>Veteraner</td><td>35+</td><td>Sön 10:00</td><td><a href="#bli-medlem">Anmäl</a></td></tr>
+          <tr><td>Fotbollsskola <span class="tag">Prova gratis</span></td><td>5–7 år</td><td>Lör 10:00–11:00</td><td><a data-i="1" href="#bli-medlem">Anmäl</a></td></tr>
+          <tr><td>Flickor &amp; pojkar</td><td>8–12 år</td><td>Tis &amp; tor 17:30</td><td><a data-i="2" href="#bli-medlem">Anmäl</a></td></tr>
+          <tr><td>Ungdomslag</td><td>13–19 år</td><td>Mån, ons &amp; tor 18:00</td><td><a data-i="3" href="#bli-medlem">Anmäl</a></td></tr>
+          <tr><td>Damlaget</td><td>16+</td><td>Mån &amp; ons 19:00</td><td><a data-i="4" href="#bli-medlem">Anmäl</a></td></tr>
+          <tr><td>Herr A</td><td>16+</td><td>Tis &amp; tor 19:00</td><td><a data-i="5" href="#bli-medlem">Anmäl</a></td></tr>
+          <tr><td>Veteraner</td><td>35+</td><td>Sön 10:00</td><td><a data-i="6" href="#bli-medlem">Anmäl</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -117,7 +108,7 @@
   <section class="block" id="spelschema">
     <div class="wrap">
       <div class="head">
-        <div><span class="num">02</span><h2>Spelschema</h2></div>
+        <h2>Spelschema</h2>
         <div class="tabs" id="tf" role="group" aria-label="Filtrera på lag">
           <button type="button" data-f="all" aria-pressed="true">Alla</button>
           <button type="button" data-f="a" aria-pressed="false">Herr</button>
@@ -139,7 +130,6 @@
   <section class="block" id="medlemskap">
     <div class="wrap member">
       <div>
-        <span class="num">03</span>
         <h2>Medlemskap</h2>
         <p class="note" style="margin:.8rem 0 1.4rem">Per kalenderår. Försäkring via Svenska Fotbollförbundet ingår.</p>
         <ul class="prices">
@@ -151,10 +141,9 @@
         </ul>
       </div>
       <aside>
-        <h3>Ingen ska behöva avstå på grund av avgiften</h3>
-        <p>Är medlemsavgiften ett problem? Ring kansliet så löser vi det i lugn och ro, utan frågor.</p>
-        <p>Skor och benskydd går att låna i vårt materialförråd. Första månaden i fotbollsskolan är gratis, så ditt barn kan prova innan ni betalar något.</p>
-        <p><a class="btn" href="#bli-medlem" style="margin-top:.6rem">Bli medlem</a></p>
+        <h3>Ingen ska behöva avstå</h3>
+        <p>Är avgiften ett problem? Ring kansliet så löser vi det. Skor och benskydd går att låna, och första månaden i fotbollsskolan är gratis.</p>
+        <p><a class="btn" href="#bli-medlem">Bli medlem</a></p>
       </aside>
     </div>
   </section>
@@ -162,7 +151,7 @@
   <section class="block" id="sponsorer" aria-labelledby="sp-h">
     <div class="wrap">
       <div class="head">
-        <div><span class="num">04</span><h2 id="sp-h">Våra sponsorer</h2></div>
+        <h2 id="sp-h">Våra sponsorer</h2>
         <p>Lokala företag som håller nere avgifterna. Tack!</p>
       </div>
       <ul class="sponsors">
@@ -178,7 +167,6 @@
   <section class="block" id="kontakt">
     <div class="wrap join">
       <div>
-        <span class="num">05</span>
         <h2>Bli medlem</h2>
         <p style="margin-top:1rem">Fyll i formuläret så hör en tränare av sig inom några dagar med tid för din första träning.</p>
         <ul class="facts">
@@ -212,15 +200,9 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="cols">
-      <div>
-        <a class="logo" href="#main"><img src="../images/logo.svg" width="34" height="40" alt="">Södra IK</a>
-        <p>Ideell fotbollsförening för alla åldrar i Södra, grundad 1946.</p>
-      </div>
-      <div><h3>Hitta hit</h3><p>Södra IP</p><p>Idrottsvägen 2, 333 33 Södra</p></div>
-      <div><h3>Kansli</h3><p>Tis–tor 16:00–19:00</p><p><a href="tel:+46355550111">035-555 01 11</a></p><p><a href="mailto:kansli@sodraik.example">kansli@sodraik.example</a></p></div>
-    </div>
-    <p class="legal">© <span class="y">2026</span> Södra IK. Demosida: påhittad förening, alla namn och uppgifter är exempel.</p>
+    <a class="logo" href="#main"><img src="../images/logo.svg" width="34" height="40" alt="">Södra IK</a>
+    <p>Ideell fotbollsförening i Södra sedan 1946 · Södra IP, Idrottsvägen 2 · <a href="tel:+46355550111">035-555 01 11</a></p>
+    <p class="legal">© <span class="y">2026</span> Södra IK. Demosida med påhittade uppgifter.</p>
   </div>
 </footer>
 </body>

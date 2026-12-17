@@ -128,3 +128,7 @@ if ('IntersectionObserver' in window && !calm) {
   const io = new IntersectionObserver((en) => en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   els.forEach(el => { el.classList.add('rv'); io.observe(el); });
 }
+
+/* 8. "Anmäl" i lagtabellen väljer laget i formuläret */
+const teamSel = $('#l');
+$$('a[data-i]').forEach(a => a.addEventListener('click', () => { if (teamSel) { teamSel.selectedIndex = +a.dataset.i; teamSel.removeAttribute('aria-invalid'); } }));

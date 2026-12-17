@@ -23,8 +23,8 @@
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <meta name="theme-color" content="#b81f2a">
   <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +40,7 @@
   </script>
 </head>
 <body>
-<p class="demo-bar">Demo site: Södra IK is a fictional club. Names, fees and fixtures are examples. <a href="https://avwdesign.github.io/">Built by AvW Design</a></p>
+<p class="demo-bar">Demo: a fictional club with example details. <a href="https://avwdesign.github.io/">Built by AvW Design</a></p>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site">
@@ -63,9 +63,8 @@
     <img class="arena" src="images/arena.svg" width="1600" height="900" alt="Södra IP on a match night: floodlights, a full stand and players in red and white" fetchpriority="high">
     <div class="wrap">
       <div>
-        <p class="kicker">Football club · Södra · Since 1946</p>
         <h1>Football for everyone in <em>Södra.</em></h1>
-        <p class="sub">Teams for ages 5 to 50+, girls and boys, women and men. Come to a session, try it for free and stay if you like it.</p>
+        <p class="sub">Teams for children from age 5, youth and adults. Membership from SEK 400 a year. Try a session for free first.</p>
         <div class="cta">
           <a class="btn white" href="#teams">Find your team</a>
           <a class="btn ghost" href="#fixtures">See fixtures</a>
@@ -86,29 +85,21 @@
     </div>
   </section>
 
-  <nav class="doors" aria-label="Quick links">
-    <ul class="wrap">
-      <li><a href="#teams"><b>Football school</b><span>Ages 5–7 · Saturdays · first month free</span></a></li>
-      <li><a href="#teams"><b>Youth teams</b><span>Ages 8–19 · girls and boys</span></a></li>
-      <li><a href="#teams"><b>Women, men &amp; 35+</b><span>Competitive and just for fun</span></a></li>
-    </ul>
-  </nav>
-
   <section class="block" id="teams">
     <div class="wrap">
       <div class="head">
-        <div><span class="num">01</span><h2>Find your team</h2></div>
+        <h2>Find your team</h2>
         <p>All sessions are at Södra IP. New players can join any time of the year: just turn up or let us know first.</p>
       </div>
       <table class="teams-list">
         <thead><tr><th scope="col">Team</th><th scope="col">Age</th><th scope="col">Training</th><th scope="col"><span class="skip-txt">Join</span></th></tr></thead>
         <tbody>
-          <tr><td>Football school <span class="tag">Try free</span></td><td>5–7</td><td>Sat 10:00–11:00</td><td><a href="#join">Sign up</a></td></tr>
-          <tr><td>Girls &amp; boys</td><td>8–12</td><td>Tue &amp; Thu 17:30</td><td><a href="#join">Sign up</a></td></tr>
-          <tr><td>Youth teams</td><td>13–19</td><td>Mon, Wed &amp; Thu 18:00</td><td><a href="#join">Sign up</a></td></tr>
-          <tr><td>Women's team</td><td>16+</td><td>Mon &amp; Wed 19:00</td><td><a href="#join">Sign up</a></td></tr>
-          <tr><td>Men's first team</td><td>16+</td><td>Tue &amp; Thu 19:00</td><td><a href="#join">Sign up</a></td></tr>
-          <tr><td>Veterans</td><td>35+</td><td>Sun 10:00</td><td><a href="#join">Sign up</a></td></tr>
+          <tr><td>Football school <span class="tag">Try free</span></td><td>5–7</td><td>Sat 10:00–11:00</td><td><a data-i="1" href="#join">Sign up</a></td></tr>
+          <tr><td>Girls &amp; boys</td><td>8–12</td><td>Tue &amp; Thu 17:30</td><td><a data-i="2" href="#join">Sign up</a></td></tr>
+          <tr><td>Youth teams</td><td>13–19</td><td>Mon, Wed &amp; Thu 18:00</td><td><a data-i="3" href="#join">Sign up</a></td></tr>
+          <tr><td>Women's team</td><td>16+</td><td>Mon &amp; Wed 19:00</td><td><a data-i="4" href="#join">Sign up</a></td></tr>
+          <tr><td>Men's first team</td><td>16+</td><td>Tue &amp; Thu 19:00</td><td><a data-i="5" href="#join">Sign up</a></td></tr>
+          <tr><td>Veterans</td><td>35+</td><td>Sun 10:00</td><td><a data-i="6" href="#join">Sign up</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -117,7 +108,7 @@
   <section class="block" id="fixtures">
     <div class="wrap">
       <div class="head">
-        <div><span class="num">02</span><h2>Fixtures</h2></div>
+        <h2>Fixtures</h2>
         <div class="tabs" id="tf" role="group" aria-label="Filter by team">
           <button type="button" data-f="all" aria-pressed="true">All</button>
           <button type="button" data-f="a" aria-pressed="false">Men</button>
@@ -139,7 +130,6 @@
   <section class="block" id="membership">
     <div class="wrap member">
       <div>
-        <span class="num">03</span>
         <h2>Membership</h2>
         <p class="note" style="margin:.8rem 0 1.4rem">Per calendar year. Includes insurance through the Swedish FA.</p>
         <ul class="prices">
@@ -151,10 +141,9 @@
         </ul>
       </div>
       <aside>
-        <h3>No one should miss out because of the fee</h3>
-        <p>If the membership fee is a problem, call the club office. We sort it out quietly, no questions asked.</p>
-        <p>Boots and shin guards can be borrowed from our kit room. The first month of football school is free, so your child can try before you pay anything.</p>
-        <p><a class="btn" href="#join" style="margin-top:.6rem">Become a member</a></p>
+        <h3>No one should miss out</h3>
+        <p>If the fee is a problem, call the club office and we will sort it out. Boots and shin guards can be borrowed, and the first month of football school is free.</p>
+        <p><a class="btn" href="#join">Become a member</a></p>
       </aside>
     </div>
   </section>
@@ -162,7 +151,7 @@
   <section class="block" id="sponsors" aria-labelledby="sp-h">
     <div class="wrap">
       <div class="head">
-        <div><span class="num">04</span><h2 id="sp-h">Our sponsors</h2></div>
+        <h2 id="sp-h">Our sponsors</h2>
         <p>Local businesses that keep our fees low. Thank you.</p>
       </div>
       <ul class="sponsors">
@@ -178,7 +167,6 @@
   <section class="block" id="contact">
     <div class="wrap join">
       <div>
-        <span class="num">05</span>
         <h2>Join the club</h2>
         <p style="margin-top:1rem">Fill in the form and a coach will contact you within a few days with the time of your first session.</p>
         <ul class="facts">
@@ -212,15 +200,9 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="cols">
-      <div>
-        <a class="logo" href="#main"><img src="images/logo.svg" width="34" height="40" alt="">Södra IK</a>
-        <p>Non-profit football club for all ages in Södra, founded 1946.</p>
-      </div>
-      <div><h3>Visit</h3><p>Södra IP</p><p>Idrottsvägen 2, 333 33 Södra</p></div>
-      <div><h3>Club office</h3><p>Tue–Thu 16:00–19:00</p><p><a href="tel:+46355550111">035-555 01 11</a></p><p><a href="mailto:kansli@sodraik.example">kansli@sodraik.example</a></p></div>
-    </div>
-    <p class="legal">© <span class="y">2026</span> Södra IK. Demo site: fictional club, all names and details are examples.</p>
+    <a class="logo" href="#main"><img src="images/logo.svg" width="34" height="40" alt="">Södra IK</a>
+    <p>Non-profit football club in Södra since 1946 · Södra IP, Idrottsvägen 2 · <a href="tel:+46355550111">035-555 01 11</a></p>
+    <p class="legal">© <span class="y">2026</span> Södra IK. Demo site with fictional details.</p>
   </div>
 </footer>
 </body>
