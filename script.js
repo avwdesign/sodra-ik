@@ -132,3 +132,21 @@ if ('IntersectionObserver' in window && !calm) {
 /* 8. "Anmäl" i lagtabellen väljer laget i formuläret */
 const teamSel = $('#l');
 $$('a[data-i]').forEach(a => a.addEventListener('click', () => { if (teamSel) { teamSel.selectedIndex = +a.dataset.i; teamSel.removeAttribute('aria-invalid'); } }));
+
+/* MENYN (2026-12-22): göms när man scrollar nedåt, kommer fram när man scrollar uppåt.
+   Göms aldrig när mobilmenyn är öppen eller när man tabbar till den. */
+(() => {
+  const bar = document.querySelector("header.site");
+  if (!bar) return;
+  let last = window.scrollY;
+  const pad = () => { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 12) + "px"; };
+  pad(); window.addEventListener("resize", pad);
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    const open = bar.querySelector('[aria-expanded="true"]');
+    if (y > last + 4 && y > bar.offsetHeight + 60 && !open) bar.classList.add("is-hidden");
+    else if (y < last - 4 || y < bar.offsetHeight) bar.classList.remove("is-hidden");
+    if (Math.abs(y - last) > 4) last = y;
+  }, { passive: true });
+  bar.addEventListener("focusin", () => bar.classList.remove("is-hidden"));
+})();

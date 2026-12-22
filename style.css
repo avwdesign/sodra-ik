@@ -285,3 +285,9 @@ section.block { padding: clamp(2.4rem, 6vw, 4.5rem) 0; }
 .qa dt { font: 700 1.35rem/1.15 var(--head); text-transform: uppercase; color: var(--red); }
 .qa dd { margin: 0; }
 @media (min-width: 760px) { .qa div { grid-template-columns: 18rem 1fr; align-items: baseline; } }
+
+/* MENYN (2026-12-22): klistrad överst, göms när man scrollar nedåt och kommer
+   fram när man scrollar uppåt. Då behöver besökaren inte scrolla hela vägen upp. */
+header.site { position: sticky; top: 0; transition: transform .3s ease; }
+header.site.is-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { header.site { transition: none; } }
